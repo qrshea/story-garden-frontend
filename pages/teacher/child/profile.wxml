@@ -1,0 +1,62 @@
+<!-- pages/teacher/child/profile.wxml -->
+<view class="container">
+  <!-- 基本信息 -->
+  <view class="info-section">
+    <view class="section-title">基本信息</view>
+    <view class="info-content">
+      <view class="info-item">
+        <text class="label">姓名</text>
+        <text class="value">{{childInfo.name}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">性别</text>
+        <text class="value">{{childInfo.gender}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">出生日期</text>
+        <text class="value">{{childInfo.birthday}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 联系信息 -->
+  <view class="info-section">
+    <view class="section-title">联系信息</view>
+    <view class="info-content">
+      <view class="info-item">
+        <text class="label">监护人</text>
+        <text class="value">{{childInfo.guardianName}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">监护人电话</text>
+        <text class="value">{{childInfo.guardianPhone}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">紧急联系人</text>
+        <text class="value">{{childInfo.emergencyName}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">紧急联系人电话</text>
+        <text class="value">{{childInfo.emergencyPhone}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 健康信息 -->
+  <view class="info-section">
+    <view class="section-title">健康信息</view>
+    <view class="info-content">
+      <view class="info-item">
+        <text class="label">过敏史</text>
+        <text class="value">{{childInfo.allergy || '无'}}</text>
+      </view>
+      <view class="info-item">
+        <text class="label">疾病史</text>
+        <text class="value">{{childInfo.medicalHistory || '无'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 编辑按钮 -->
+  <view class="edit-btn" bindtap="editInfo">编辑信息</view>
+</view> 

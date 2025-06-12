@@ -1,0 +1,103 @@
+<!-- pages/teacher/child/index.wxml -->
+<view class="container">
+  <!-- 顶部信息（优化版） -->
+  <view class="top-section">
+    <view class="avatar-upload" bindtap="chooseAvatar">
+      <view class="avatar-wrapper">
+        <image class="avatar" src="{{childInfo.avatar || '/images/avatar.png'}}" mode="aspectFill"></image>
+        <view class="avatar-tip-in" wx:if="{{!childInfo.avatar || childInfo.avatar === '/images/avatar.png'}}">点击更换头像</view>
+      </view>
+    </view>
+    <view class="child-name-class">
+      <text class="child-name">{{childInfo.name}}</text>
+      <text class="child-class">{{childInfo.className}}</text>
+    </view>
+  </view>
+
+  <!-- 成长记录列表 -->
+  <view class="records-list">
+    <block wx:for="{{recordsByYear}}" wx:for-item="yearData" wx:for-index="year" wx:key="year">
+      <!-- 年份 -->
+      <view class="year-section">
+        <view class="year-header" bindtap="toggleYear" data-year="{{year}}">
+          <text class="year-text">{{year}}年</text>
+          <text class="toggle-icon">{{yearData.expanded ? '▼' : '▶'}}</text>
+        </view>
+        
+        <!-- 月份列表 -->
+        <view class="month-list" wx:if="{{yearData.expanded}}">
+          <block wx:for="{{yearData.months}}" wx:for-item="monthData" wx:for-index="month" wx:key="month">
+            <view class="month-section">
+              <!-- 月份标题 -->
+              <view class="month-header" bindtap="toggleMonth" data-year="{{year}}" data-month="{{month}}">
+                <text class="month-text">{{month}}月</text>
+                <text class="toggle-icon">{{monthData.expanded ? '▼' : '▶'}}</text>
+              </view>
+
+              <!-- 月份内容 -->
+              <view class="month-content" wx:if="{{monthData.expanded}}">
+                <!-- 月度总结 -->
+                <view class="month-summary" wx:if="{{monthData.summary}}">
+                  <view class="summary-title">月度成长总结</view>
+                  <view class="summary-content" bindtap="editSummary" data-year="{{year}}" data-month="{{month}}">
+                    {{monthData.summary}}
+                  </view>
+                </view>
+
+                <!-- 添加月度总结按钮 -->
+                <view class="add-summary-btn" wx:else bindtap="editSummary" data-year="{{year}}" data-month="{{month}}">
+                  <text class="add-icon">+</text>
+                  <text>添加月度总结</text>
+                </view>
+
+                <!-- 编辑月度总结弹窗 -->
+                <view class="edit-summary-modal" wx:if="{{showEditSummary}}">
+                  <view class="modal-content">
+                    <view class="modal-title">编辑月度总结</view>
+                    <textarea class="summary-input" value="{{editingSummary}}" bindinput="inputSummary" placeholder="请输入月度总结..."></textarea>
+                    <view class="modal-buttons">
+                      <button class="cancel-btn" bindtap="cancelEdit">取消</button>
+                      <button class="confirm-btn" bindtap="confirmEdit">完成</button>
+                    </view>
+                  </view>
+                </view>
+
+                <!-- 日记录列表 -->
+                <view class="day-list">
+                  <block wx:for="{{monthData.days}}" wx:for-item="day" wx:key="date">
+                    <view class="day-item">
+                      <view class="day-header">
+                        <text class="day-date">{{day.date}}</text>
+                      </view>
+                      <view class="day-content">
+                        <view class="day-text">{{day.visibleComment}}</view>
+                        <view class="image-list" wx:if="{{day.imageUrls.length > 0}}">
+                          <image 
+                            wx:for="{{day.imageUrls}}" 
+                            wx:for-item="image" 
+                            wx:key="*this"
+                            src="{{image}}"
+                            mode="aspectFill"
+                            bindtap="previewImage"
+                            data-urls="{{day.imageUrls}}"
+                            data-current="{{image}}"
+                          ></image>
+                        </view>
+                      </view>
+                    </view>
+                  </block>
+                </view>
+              </view>
+            </view>
+          </block>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 添加记录按钮 -->
+  <view class="add-btn" bindtap="addRecord">
+    <text class="icon">+</text>
+    <text>添加记录</text>
+  </view>
+</view> 

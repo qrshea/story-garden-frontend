@@ -1,0 +1,37 @@
+<!--pages/teacher/class/class.wxml-->
+<view class="container">
+  <view class="header">
+    <view class="title-section">
+      <text class="title">{{className}}</text>
+      <view class="manage-btn" bindtap="manageClass">
+        <text class="iconfont icon-settings"></text>
+        <text>管理</text>
+      </view>
+    </view>
+    <view class="add-btn" bindtap="addChild">
+      <text class="iconfont icon-add"></text>
+      <text>添加孩子</text>
+    </view>
+  </view>
+
+  <view class="children-list">
+    <view class="child-item" 
+      wx:for="{{childrenList}}" 
+      wx:key="id"
+      bindtap="goToChild"
+      data-id="{{item.id}}"
+    >
+      <view class="child-info">
+        <text class="child-name">{{item.name}}</text>
+        <text class="child-gender">{{item.gender}}</text>
+      </view>
+      <text class="iconfont icon-arrow"></text>
+      <view class="child-profile-btn" catchtap="goToProfile" data-id="{{item.id}}">查看/编辑</view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{childrenList.length === 0}}">
+    <image src="/assets/images/empty.png" mode="aspectFit"></image>
+    <text>暂无孩子，点击右上角添加</text>
+  </view>
+</view>

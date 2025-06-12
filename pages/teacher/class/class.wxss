@@ -1,0 +1,121 @@
+/* pages/teacher/class/class.wxss */
+.container {
+  padding: 30rpx;
+  background: #f8f8f8;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.title-section {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.manage-btn {
+  display: flex;
+  align-items: center;
+  color: #666;
+  font-size: 28rpx;
+  padding: 10rpx 20rpx;
+  background: #f0f0f0;
+  border-radius: 30rpx;
+}
+
+.manage-btn .iconfont {
+  margin-right: 8rpx;
+  font-size: 24rpx;
+}
+
+.add-btn {
+  display: flex;
+  align-items: center;
+  color: #4CAF50;
+  font-size: 28rpx;
+}
+
+.add-btn .iconfont {
+  margin-right: 8rpx;
+}
+
+.children-list {
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+}
+
+.child-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.child-item:last-child {
+  border-bottom: none;
+}
+
+.child-info {
+  flex: 1;
+}
+
+.child-name {
+  font-size: 32rpx;
+  color: #333;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.child-gender {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.icon-arrow {
+  color: #999;
+  font-size: 32rpx;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 200rpx;
+}
+
+.empty image {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.child-profile-btn {
+  margin-left: 16rpx;
+  padding: 8rpx 20rpx;
+  background: #f0f9ff;
+  color: #1890ff;
+  border-radius: 24rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  height: 44rpx;
+}

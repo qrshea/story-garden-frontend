@@ -1,0 +1,112 @@
+<!--pages/teacher/add-class/add-class.wxml-->
+<view class="container">
+  <form bindsubmit="submitForm">
+    <!-- 基本信息 -->
+    <view class="form-section">
+      <view class="section-title">基本信息</view>
+      
+      <!-- 班级名称 -->
+      <view class="form-item">
+        <text class="label">班级名称</text>
+        <input 
+          class="input"
+          type="text"
+          placeholder="请输入班级名称"
+          value="{{formData.className}}"
+          data-field="className"
+          bindinput="onInput"
+        />
+      </view>
+
+      <!-- 班主任 -->
+      <view class="form-item">
+        <text class="label">班主任</text>
+        <input 
+          class="input"
+          type="text"
+          placeholder="请输入班主任姓名"
+          value="{{formData.headTeacher}}"
+          data-field="headTeacher"
+          bindinput="onInput"
+        />
+      </view>
+
+      <!-- 班级口号 -->
+      <view class="form-item">
+        <text class="label">班级口号</text>
+        <textarea 
+          class="textarea"
+          placeholder="请输入班级口号"
+          value="{{formData.slogan}}"
+          data-field="slogan"
+          bindinput="onInput"
+        ></textarea>
+      </view>
+    </view>
+
+    <!-- 配班老师 -->
+    <view class="form-section">
+      <view class="section-title">配班老师</view>
+      
+      <block wx:for="{{formData.teachers}}" wx:key="index">
+        <view class="teacher-item">
+          <input 
+            class="input"
+            type="text"
+            placeholder="请输入配班老师姓名"
+            value="{{item}}"
+            data-field="teachers"
+            data-index="{{index}}"
+            bindinput="onInput"
+          />
+          <view 
+            class="remove-btn" 
+            bindtap="removeTeacher" 
+            data-index="{{index}}"
+            wx:if="{{formData.teachers.length > 1}}"
+          >-</view>
+        </view>
+      </block>
+
+      <view class="add-btn" bindtap="addTeacher">
+        <text class="add-icon">+</text>
+        <text>添加配班老师</text>
+      </view>
+    </view>
+
+    <!-- 保育老师 -->
+    <view class="form-section">
+      <view class="section-title">保育老师</view>
+      
+      <block wx:for="{{formData.nurseTeachers}}" wx:key="index">
+        <view class="teacher-item">
+          <input 
+            class="input"
+            type="text"
+            placeholder="请输入保育老师姓名"
+            value="{{item}}"
+            data-field="nurseTeachers"
+            data-index="{{index}}"
+            bindinput="onInput"
+          />
+          <view 
+            class="remove-btn" 
+            bindtap="removeNurseTeacher" 
+            data-index="{{index}}"
+            wx:if="{{formData.nurseTeachers.length > 1}}"
+          >-</view>
+        </view>
+      </block>
+
+      <view class="add-btn" bindtap="addNurseTeacher">
+        <text class="add-icon">+</text>
+        <text>添加保育老师</text>
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="submit-section">
+      <button class="submit-btn" bindtap="submitForm">创建班级</button>
+    </view>
+  </form>
+</view> 

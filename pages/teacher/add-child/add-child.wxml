@@ -1,0 +1,161 @@
+<!--pages/teacher/add-child/add-child.wxml-->
+<view class="container">
+  <form bindsubmit="submitForm">
+    <!-- 头像 -->
+    <view class="avatar-section">
+      <image 
+        class="avatar" 
+        src="{{formData.avatar}}" 
+        mode="aspectFill"
+        bindtap="chooseAvatar"
+      ></image>
+      <text class="avatar-tip">点击更换头像</text>
+    </view>
+
+    <!-- 基本信息 -->
+    <view class="form-section">
+      <view class="section-title">基本信息</view>
+      
+      <!-- 姓名 -->
+      <view class="form-item">
+        <text class="label">姓名</text>
+        <input 
+          class="input"
+          type="text"
+          placeholder="请输入孩子姓名"
+          value="{{formData.name}}"
+          data-field="name"
+          bindinput="onInput"
+        />
+      </view>
+
+      <!-- 性别 -->
+      <view class="form-item">
+        <text class="label">性别</text>
+        <picker 
+          mode="selector" 
+          range="{{genderOptions}}" 
+          value="{{genderOptions.indexOf(formData.gender)}}"
+          bindchange="bindGenderChange"
+        >
+          <view class="picker">
+            {{formData.gender}}
+            <text class="arrow">></text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 出生日期 -->
+      <view class="form-item">
+        <text class="label">出生日期</text>
+        <picker 
+          mode="date" 
+          value="{{formData.birthday}}"
+          start="{{datePickerConfig.start}}"
+          end="{{datePickerConfig.end}}"
+          bindchange="bindBirthdayChange"
+        >
+          <view class="picker">
+            {{formData.birthday || '请选择出生日期'}}
+            <text class="arrow">></text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 联系方式 -->
+    <view class="form-section">
+      <view class="section-title">联系方式</view>
+      
+      <!-- 监护人电话 -->
+      <view class="form-item">
+        <text class="label">监护人电话</text>
+        <view class="phone-group">
+          <input 
+            class="input phone-input"
+            type="number"
+            maxlength="11"
+            placeholder="请输入监护人手机号"
+            value="{{formData.guardianPhone}}"
+            data-field="guardianPhone"
+            bindinput="onInput"
+          />
+          <picker 
+            class="relation-picker"
+            mode="selector" 
+            range="{{relationOptions}}" 
+            value="{{relationOptions.indexOf(formData.guardianRelation)}}"
+            bindchange="bindGuardianRelationChange"
+          >
+            <view class="picker">
+              {{formData.guardianRelation}}
+              <text class="arrow">></text>
+            </view>
+          </picker>
+        </view>
+      </view>
+
+      <!-- 紧急联系人电话 -->
+      <view class="form-item">
+        <text class="label">紧急联系人电话</text>
+        <view class="phone-group">
+          <input 
+            class="input phone-input"
+            type="number"
+            maxlength="11"
+            placeholder="请输入紧急联系人手机号"
+            value="{{formData.emergencyPhone}}"
+            data-field="emergencyPhone"
+            bindinput="onInput"
+          />
+          <picker 
+            class="relation-picker"
+            mode="selector" 
+            range="{{relationOptions}}" 
+            value="{{relationOptions.indexOf(formData.emergencyRelation)}}"
+            bindchange="bindEmergencyRelationChange"
+          >
+            <view class="picker">
+              {{formData.emergencyRelation}}
+              <text class="arrow">></text>
+            </view>
+          </picker>
+        </view>
+      </view>
+    </view>
+
+    <!-- 健康信息 -->
+    <view class="form-section">
+      <view class="section-title">健康信息</view>
+      
+      <!-- 过敏史 -->
+      <view class="form-item">
+        <text class="label">过敏史</text>
+        <textarea 
+          class="textarea"
+          placeholder='请输入过敏史（如无请填写"无"）'
+          value="{{formData.allergies}}"
+          data-field="allergies"
+          bindinput="onInput"
+        ></textarea>
+      </view>
+
+      <!-- 疾病史 -->
+      <view class="form-item">
+        <text class="label">疾病史</text>
+        <textarea 
+          class="textarea"
+          placeholder='请输入疾病史（如无请填写"无"）'
+          value="{{formData.medicalHistory}}"
+          data-field="medicalHistory"
+          bindinput="onInput"
+        ></textarea>
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="submit-section">
+      <button class="submit-btn" bindtap="submitForm">添加孩子</button>
+    </view>
+  </form>
+</view> 

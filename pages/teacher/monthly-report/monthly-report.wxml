@@ -1,0 +1,87 @@
+<view class="container">
+  <!-- 孩子信息 -->
+  <view class="child-info">
+    <image class="avatar" src="{{childInfo.avatar}}" mode="aspectFill"></image>
+    <view class="info">
+      <view class="name">{{childInfo.name}}</view>
+      <view class="detail">{{childInfo.gender}} · {{childInfo.age}}</view>
+    </view>
+  </view>
+
+  <!-- 月度报告表单 -->
+  <view class="report-form">
+    <view class="form-item">
+      <view class="label">月度总结</view>
+      <textarea 
+        class="summary-input"
+        placeholder="请输入这个月的成长总结..."
+        value="{{summary}}"
+        bindinput="inputSummary"
+      ></textarea>
+    </view>
+
+    <!-- 图片上传 -->
+    <view class="form-item">
+      <view class="label">精选照片</view>
+      <view class="media-list">
+        <view class="media-item" wx:for="{{selectedImages}}" wx:key="*this">
+          <image src="{{item}}" mode="aspectFill"></image>
+          <view class="delete-btn" bindtap="deleteImage" data-index="{{index}}">
+            <text class="iconfont icon-delete"></text>
+          </view>
+        </view>
+        <view class="add-media" bindtap="chooseImage" wx:if="{{selectedImages.length < 9}}">
+          <text class="iconfont icon-add"></text>
+          <text>添加照片</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 视频上传 -->
+    <view class="form-item">
+      <view class="label">精选视频</view>
+      <view class="media-list">
+        <view class="media-item" wx:for="{{selectedVideos}}" wx:key="*this">
+          <video src="{{item}}" object-fit="cover"></video>
+          <view class="delete-btn" bindtap="deleteVideo" data-index="{{index}}">
+            <text class="iconfont icon-delete"></text>
+          </view>
+        </view>
+        <view class="add-media" bindtap="chooseVideo" wx:if="{{selectedVideos.length < 3}}">
+          <text class="iconfont icon-add"></text>
+          <text>添加视频</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 历史报告 -->
+  <view class="history-reports" wx:if="{{monthlyReports.length > 0}}">
+    <view class="section-title">历史报告</view>
+    <view class="report-list">
+      <view class="report-item" wx:for="{{monthlyReports}}" wx:key="id">
+        <view class="report-header">
+          <text class="report-title">{{item.title}}</text>
+          <text class="report-date">{{item.createdAt}}</text>
+        </view>
+        <view class="report-summary">{{item.summary}}</view>
+        <view class="report-media">
+          <image 
+            wx:for="{{item.images}}" 
+            wx:for-item="image"
+            wx:key="*this"
+            src="{{image}}"
+            mode="aspectFill"
+          ></image>
+          <view class="video-count" wx:if="{{item.videos.length > 0}}">
+            <text class="iconfont icon-video"></text>
+            <text>{{item.videos.length}}个视频</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-btn" bindtap="submitReport">提交月度报告</view>
+</view> 

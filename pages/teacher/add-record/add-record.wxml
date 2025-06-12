@@ -1,0 +1,36 @@
+<view class="record-form">
+  <!-- 文本编辑区 -->
+  <textarea class="text-area" placeholder="请填写本次记录内容（可留空）" value="{{formData.content}}" bindinput="onInput" auto-height="true" maxlength="500" />
+
+  <!-- 图片上传区 -->
+  <view class="image-upload-grid">
+    <block wx:for="{{formData.images}}" wx:for-item="img" wx:for-index="idx" wx:key="*this">
+      <view class="img-item">
+        <image src="{{img}}" mode="aspectFill" />
+        <view class="img-delete" bindtap="deleteImage" data-index="{{idx}}">×</view>
+      </view>
+    </block>
+    <view class="img-item add-btn" wx:if="{{formData.images.length < 9}}" bindtap="chooseImage">
+      <text class="add-icon">+</text>
+    </view>
+  </view>
+
+  <!-- 视频上传区 -->
+  <view class="video-upload">
+    <block wx:if="{{formData.videos.length < 2}}">
+      <view class="video-add-btn" bindtap="chooseVideo">
+        <text class="add-icon">+</text>
+        <text class="add-video-text">添加视频</text>
+      </view>
+    </block>
+    <block wx:for="{{formData.videos}}" wx:for-item="video" wx:for-index="vidx" wx:key="*this">
+      <view class="video-thumb">
+        <video src="{{video}}" controls poster="" object-fit="cover" />
+        <view class="video-delete" bindtap="deleteVideo" data-index="{{vidx}}">×</view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 提交按钮 -->
+  <button class="submit-button" bindtap="submitForm">提交记录</button>
+</view> 

@@ -1,0 +1,28 @@
+{
+  "pages": [
+    "pages/entry/entry",
+    "pages/teacher/register/register",
+    "pages/teacher/index/index",
+    "pages/teacher/class/class",
+    "pages/teacher/add-class/add-class",
+    "pages/teacher/edit-class/edit-class",
+    "pages/teacher/add-child/add-child",
+    "pages/teacher/edit-child/edit-child",
+    "pages/teacher/child/index",
+    "pages/teacher/child/profile",
+    "pages/teacher/monthly-report/monthly-report",
+    "pages/teacher/upload/upload",
+    "pages/teacher/add-record/add-record",
+    "pages/parent/register/register",
+    "pages/parent/records/records",
+    "pages/admin/manage/manage"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "Story Garden",
+    "navigationBarTextStyle": "black"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+} 

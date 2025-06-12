@@ -1,0 +1,30 @@
+<!--pages/teacher/index/index.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">我的班级</text>
+    <view class="add-btn" bindtap="createClass">
+      <text class="iconfont icon-add"></text>
+      <text>新建班级</text>
+    </view>
+  </view>
+
+  <view class="class-list">
+    <view class="class-item" 
+      wx:for="{{classList}}" 
+      wx:key="id"
+      bindtap="goToClass"
+      data-id="{{item.id}}"
+    >
+      <view class="class-info">
+        <text class="class-name">{{item.name}}</text>
+        <text class="children-count">{{item.childrenCount}}个孩子</text>
+      </view>
+      <text class="iconfont icon-arrow"></text>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{classList.length === 0}}">
+    <image src="/assets/images/empty.png" mode="aspectFit"></image>
+    <text>暂无班级，点击右上角创建</text>
+  </view>
+</view>
