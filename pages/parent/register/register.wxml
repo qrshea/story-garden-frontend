@@ -1,2 +1,15 @@
 <!--pages/parent/register/register.wxml-->
-<text>pages/parent/register/register.wxml</text>
+<view class="parent-bind-container">
+  <view class="title">家长身份绑定</view>
+  <view class="form-section">
+    <view class="form-item">
+      <text class="label">孩子姓名</text>
+      <input class="input" placeholder="请输入孩子姓名" value="{{childName}}" bindinput="onInputChildName" />
+    </view>
+    <view class="form-item">
+      <text class="label">家长手机号</text>
+      <input class="input" placeholder="请输入手机号" value="{{parentPhone}}" bindinput="onInputParentPhone" type="number" maxlength="11" />
+    </view>
+    <button class="bind-btn" bindtap="bindChild">绑定</button>
+  </view>
+</view>

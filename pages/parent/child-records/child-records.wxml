@@ -1,0 +1,31 @@
+<view class="child-records-container">
+  <view class="back-bar" bindtap="backToList">← 返回</view>
+  <view class="child-header">
+    <text class="child-name">{{currentChild.name}}</text>
+    <text class="child-phone">{{currentChild.phone}}</text>
+  </view>
+  <view class="section-title">成长日志</view>
+  <view class="record-list">
+    <block wx:for="{{records}}" wx:for-item="rec" wx:key="id">
+      <view class="record-item">
+        <view class="record-date">{{rec.date}}</view>
+        <view class="record-content">{{rec.content}}</view>
+        <view class="record-images" wx:if="{{rec.images && rec.images.length}}">
+          <image wx:for="{{rec.images}}" wx:key="*this" src="{{item}}" mode="aspectFill" class="record-img"></image>
+        </view>
+      </view>
+    </block>
+  </view>
+  <view class="section-title">月度总结</view>
+  <view class="monthly-list">
+    <block wx:for="{{monthlyReports}}" wx:for-item="month" wx:key="month">
+      <view class="monthly-item">
+        <view class="month-title">{{month.month}}月</view>
+        <view class="month-summary">{{month.summary}}</view>
+        <view class="month-images" wx:if="{{month.images && month.images.length}}">
+          <image wx:for="{{month.images}}" wx:key="*this" src="{{item}}" mode="aspectFill" class="record-img"></image>
+        </view>
+      </view>
+    </block>
+  </view>
+</view> 

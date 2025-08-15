@@ -1,0 +1,67 @@
+.child-records-container {
+  padding: 40rpx 24rpx 0 24rpx;
+  background: #fff;
+  min-height: 100vh;
+}
+.back-bar {
+  color: #1890ff;
+  font-size: 28rpx;
+  margin-bottom: 32rpx;
+  cursor: pointer;
+}
+.child-header {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  margin-bottom: 32rpx;
+}
+.child-header .child-name {
+  font-size: 34rpx;
+  color: #333;
+  font-weight: bold;
+}
+.child-header .child-phone {
+  font-size: 26rpx;
+  color: #999;
+}
+.section-title {
+  font-size: 30rpx;
+  color: #1890ff;
+  font-weight: bold;
+  margin: 32rpx 0 20rpx 0;
+}
+.record-list, .monthly-list {
+  margin-bottom: 32rpx;
+}
+.record-item, .monthly-item {
+  background: #f8f8f8;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+.record-date {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 8rpx;
+}
+.record-content, .month-summary {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+.record-images, .month-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+.record-img {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 8rpx;
+  object-fit: cover;
+}
+.month-title {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+} 

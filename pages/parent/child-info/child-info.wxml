@@ -1,0 +1,47 @@
+<view class="child-info-container">
+  <view class="form-item">
+    <text class="label">姓名</text>
+    <input class="input" value="{{child.name}}" data-field="name" bindinput="inputChange" placeholder="请输入孩子姓名" />
+  </view>
+  <view class="form-item">
+    <text class="label">性别</text>
+    <picker class="picker" bindchange="genderChange" value="{{child.gender}}" range="{{genderOptions}}">
+      <view class="picker-text">{{child.gender || '请选择性别'}}</view>
+    </picker>
+  </view>
+  <view class="form-item">
+    <text class="label">生日</text>
+    <picker class="picker" mode="date" bindchange="birthdayChange" value="{{child.birthday}}">
+      <view class="picker-text">{{child.birthday || '请选择生日'}}</view>
+    </picker>
+  </view>
+  <view class="form-item">
+    <text class="label">班级</text>
+    <input class="input" value="{{child.className}}" data-field="className" bindinput="inputChange" placeholder="请输入孩子班级" />
+  </view>
+  <view class="form-item">
+    <text class="label">监护人姓名</text>
+    <input class="input" value="{{child.guardianName}}" data-field="guardianName" bindinput="inputChange" placeholder="请输入监护人姓名" />
+  </view>
+  <view class="form-item">
+    <text class="label">监护人电话</text>
+    <input class="input" value="{{child.guardianPhone}}" data-field="guardianPhone" bindinput="inputChange" placeholder="请输入监护人电话" />
+  </view>
+  <view class="form-item">
+    <text class="label">紧急联系人</text>
+    <input class="input" value="{{child.emergencyName}}" data-field="emergencyName" bindinput="inputChange" placeholder="请输入紧急联系人" />
+  </view>
+  <view class="form-item">
+    <text class="label">紧急联系人电话</text>
+    <input class="input" value="{{child.emergencyPhone}}" data-field="emergencyPhone" bindinput="inputChange" placeholder="请输入紧急联系人电话" />
+  </view>
+  <view class="form-item">
+    <text class="label">过敏史</text>
+    <input class="input" value="{{child.allergy}}" data-field="allergy" bindinput="inputChange" placeholder="请输入过敏史" />
+  </view>
+  <view class="form-item">
+    <text class="label">病史</text>
+    <input class="input" value="{{child.medicalHistory}}" data-field="medicalHistory" bindinput="inputChange" placeholder="请输入病史" />
+  </view>
+  <button class="save-btn" bindtap="saveChildInfo">保存</button>
+</view> 

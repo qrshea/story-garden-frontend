@@ -5,7 +5,11 @@ Page({
    * 页面的初始数据
    */
   data: {
-
+    childrenList: [],
+    showDetail: false,
+    currentChild: {},
+    records: [],
+    monthlyReports: []
   },
 
   /**
@@ -26,7 +30,9 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
-
+    // 读取本地已绑定孩子列表
+    const childrenList = wx.getStorageSync('bindChildren') || [];
+    this.setData({ childrenList });
   },
 
   /**
@@ -62,5 +68,18 @@ Page({
    */
   onShareAppMessage() {
 
+  },
+
+  // 跳转到孩子成长详情页
+  goToChild(e) {
+    const childId = e.currentTarget.dataset.id;
+    wx.navigateTo({
+      url: `/pages/parent/child-records/child-records?childId=${childId}`
+    });
+  },
+
+  // 返回孩子列表
+  backToList() {
+    this.setData({ showDetail: false });
   }
 })

@@ -1,7 +1,7 @@
 <view class="container">
   <view class="title">故事花园</view>
   <view class="subtitle">记录孩子成长的点点滴滴</view>
-  
+ 
   <view class="btn-group">
     <button class="btn teacher" bindtap="goToTeacher">我是教师</button>
     <button class="btn parent" bindtap="goToParent">我是家长</button>

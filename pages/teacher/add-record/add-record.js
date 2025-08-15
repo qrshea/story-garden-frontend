@@ -1,3 +1,5 @@
+const { database, COLLECTIONS } = require('../../../utils/database.js');
+
 Page({
   data: {
     formData: {
@@ -56,7 +58,7 @@ Page({
     this.setData({ 'formData.videos': videos });
   },
 
-  submitForm() {
+  async submitForm() {
     const { content, images, videos } = this.data.formData;
     if (!content && images.length === 0 && videos.length === 0) {
       wx.showToast({
@@ -65,25 +67,50 @@ Page({
       });
       return;
     }
-    // mock保存
-    const record = {
-      childId: this.options.childId || '',
-      teacherId: 't001',
-      content,
-      imageUrls: images,
-      videoUrls: videos,
-      createdAt: new Date().toISOString()
-    };
-    // 模拟保存
-    console.log('保存成长记录：', record);
-    wx.showToast({
-      title: '记录已提交',
-      icon: 'success',
-      duration: 2000
+
+    wx.showLoading({
+      title: '正在保存...',
+      mask: true
     });
-    // 可选：清空表单或返回上一页
-    setTimeout(() => {
-      wx.navigateBack();
-    }, 1200);
+
+    try {
+      // 准备记录数据
+      const recordData = {
+        childId: this.options.childId || '',
+        teacherId: 't001', // 这里应该从用户登录信息获取
+        content: content,
+        imageUrls: images,
+        videoUrls: videos,
+        date: new Date().toISOString().split('T')[0], // 当前日期
+        type: 'daily' // 记录类型：日常记录
+      };
+
+      // 保存到云数据库
+      const result = await database.add(COLLECTIONS.RECORDS, recordData);
+      
+      if (result.success) {
+        wx.hideLoading();
+        wx.showToast({
+          title: '记录已保存',
+          icon: 'success',
+          duration: 2000
+        });
+        
+        // 清空表单并返回上一页
+        setTimeout(() => {
+          wx.navigateBack();
+        }, 1200);
+      } else {
+        throw new Error(result.error);
+      }
+    } catch (error) {
+      console.error('保存记录失败:', error);
+      wx.hideLoading();
+      wx.showToast({
+        title: '保存失败，请重试',
+        icon: 'error',
+        duration: 2000
+      });
+    }
   }
 }); 

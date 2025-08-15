@@ -1,8 +1,9 @@
+const { records: recordsDB, children: childrenDB } = require('../../../utils/database.js');
+
 Page({
   data: {
     childId: '',
-    classId: '',
-    childInfo: null,
+    childInfo: {},
     recordsByYear: {},
     showEditSummary: false,
     editingSummary: '',
@@ -11,78 +12,113 @@ Page({
   },
 
   onLoad(options) {
-    const { id, classId } = options;
-    this.setData({ 
-      childId: id,
-      classId: classId
+    this.setData({
+      childId: options.childId || ''
     });
     this.getChildInfo();
     this.getRecords();
   },
 
-  // 获取孩子信息
-  getChildInfo() {
-    // 模拟数据
-    this.setData({
-      childInfo: {
-        name: '小明',
-        className: '小一班',
-        avatar: '/images/avatar.png'
+  // 获取儿童信息
+  async getChildInfo() {
+    try {
+      const result = await childrenDB.getById(this.data.childId);
+      if (result.success) {
+        this.setData({
+          childInfo: result.data
+        });
       }
-    });
+    } catch (error) {
+      console.error('获取儿童信息失败:', error);
+    }
   },
 
   // 获取成长记录
-  getRecords() {
-    // 模拟获取数据
-    const mockData = {
-      '2025': {
-        '03': {
-          summary: '本月孩子在绘画和表达方面有明显进步。',
-          days: [
-            {
-              date: '2025-03-20',
-              visibleComment: '完成了两幅拼图',
-              imageUrls: ['/images/record1.jpg', '/images/record2.jpg']
-            },
-            {
-              date: '2025-03-19',
-              visibleComment: '参与户外活动，获得第一名',
-              imageUrls: ['/images/record3.jpg']
-            }
-          ]
-        },
-        '02': {
-          summary: '本月孩子在社交能力上有很大提升。',
-          days: [
-            {
-              date: '2025-02-28',
-              visibleComment: '主动帮助其他小朋友',
-              imageUrls: ['/images/record4.jpg']
-            }
-          ]
-        }
-      }
-    };
+  async getRecords() {
+    try {
+      wx.showLoading({
+        title: '加载中...',
+        mask: true
+      });
 
-    // 处理数据，添加展开状态
-    const recordsByYear = {};
-    Object.keys(mockData).forEach(year => {
-      recordsByYear[year] = {
-        expanded: false,
-        months: {}
-      };
+      // 获取该儿童的所有记录
+      const result = await recordsDB.getByChildId(this.data.childId);
       
-      Object.keys(mockData[year]).forEach(month => {
+      if (result.success) {
+        // 按年月组织数据
+        const recordsByYear = this.organizeRecordsByYear(result.data);
+        this.setData({ recordsByYear });
+      }
+
+      wx.hideLoading();
+    } catch (error) {
+      console.error('获取记录失败:', error);
+      wx.hideLoading();
+      wx.showToast({
+        title: '加载失败',
+        icon: 'error'
+      });
+    }
+  },
+
+  // 按年月组织记录数据
+  organizeRecordsByYear(records) {
+    const recordsByYear = {};
+    
+    records.forEach(record => {
+      const date = new Date(record.date);
+      const year = date.getFullYear().toString();
+      const month = (date.getMonth() + 1).toString().padStart(2, '0');
+      
+      if (!recordsByYear[year]) {
+        recordsByYear[year] = {
+          expanded: false,
+          months: {}
+        };
+      }
+      
+      if (!recordsByYear[year].months[month]) {
         recordsByYear[year].months[month] = {
           expanded: false,
-          summary: mockData[year][month].summary,
-          days: mockData[year][month].days
+          summary: this.generateMonthlySummary(records, year, month),
+          days: []
         };
+      }
+      
+      // 添加当天的记录
+      recordsByYear[year].months[month].days.push({
+        date: record.date,
+        visibleComment: record.content,
+        imageUrls: record.imageUrls || [],
+        recordId: record._id
       });
     });
 
-    this.setData({ recordsByYear });
+    // 为每个月份添加展开状态
+    Object.keys(recordsByYear).forEach(year => {
+      Object.keys(recordsByYear[year].months).forEach(month => {
+        recordsByYear[year].months[month].expanded = false;
+      });
+    });
+
+    return recordsByYear;
+  },
+
+  // 生成月度总结
+  generateMonthlySummary(records, year, month) {
+    const monthRecords = records.filter(record => {
+      const recordDate = new Date(record.date);
+      return recordDate.getFullYear().toString() === year && 
+             (recordDate.getMonth() + 1).toString().padStart(2, '0') === month;
+    });
+
+    if (monthRecords.length === 0) {
+      return '本月暂无记录';
+    }
+
+    // 简单的总结生成逻辑
+    const activities = monthRecords.map(r => r.content).join('、');
+    return `本月记录了${monthRecords.length}条成长记录，包括：${activities}`;
   },
 
   // 切换年份展开状态
@@ -130,18 +166,50 @@ Page({
     });
   },
 
-  // 确认编辑
-  confirmEdit() {
-    const { editingYear, editingMonth, editingSummary } = this.data;
-    const recordsByYear = this.data.recordsByYear;
-    recordsByYear[editingYear].months[editingMonth].summary = editingSummary;
-    this.setData({
-      recordsByYear,
-      showEditSummary: false,
-      editingSummary: '',
-      editingYear: '',
-      editingMonth: ''
-    });
+  // 保存月度总结
+  async saveSummary() {
+    const { editingSummary, editingYear, editingMonth } = this.data;
+    
+    if (!editingSummary.trim()) {
+      wx.showToast({
+        title: '请输入总结内容',
+        icon: 'none'
+      });
+      return;
+    }
+
+    try {
+      wx.showLoading({
+        title: '保存中...',
+        mask: true
+      });
+
+      // 这里可以保存月度总结到数据库
+      // 暂时只更新本地数据
+      const recordsByYear = this.data.recordsByYear;
+      recordsByYear[editingYear].months[editingMonth].summary = editingSummary;
+      
+      this.setData({ 
+        recordsByYear,
+        showEditSummary: false,
+        editingSummary: '',
+        editingYear: '',
+        editingMonth: ''
+      });
+
+      wx.hideLoading();
+      wx.showToast({
+        title: '保存成功',
+        icon: 'success'
+      });
+    } catch (error) {
+      console.error('保存总结失败:', error);
+      wx.hideLoading();
+      wx.showToast({
+        title: '保存失败',
+        icon: 'error'
+      });
+    }
   },
 
   // 跳转到个人信息页

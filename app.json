@@ -15,14 +15,18 @@
     "pages/teacher/add-record/add-record",
     "pages/parent/register/register",
     "pages/parent/records/records",
-    "pages/admin/manage/manage"
+    "pages/admin/manage/manage",
+    "pages/teacher/child/child",
+    "pages/teacher/child-records/child-records",
+    "pages/parent/child-records/child-records",
+    "pages/parent/child-info/child-info"
   ],
   "window": {
     "backgroundTextStyle": "light",
     "navigationBarBackgroundColor": "#fff",
-    "navigationBarTitleText": "Story Garden",
+    "navigationBarTitleText": "成长记录",
     "navigationBarTextStyle": "black"
   },
   "style": "v2",
   "sitemapLocation": "sitemap.json"
-} 
+}
